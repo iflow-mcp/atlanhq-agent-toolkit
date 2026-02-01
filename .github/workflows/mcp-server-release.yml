@@ -202,6 +202,13 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Login to Atlan Harbor Registry
+        uses: docker/login-action@v3
+        with:
+          registry: registry.atlan.com
+          username: ${{ secrets.HARBOR_USERNAME }}
+          password: ${{ secrets.HARBOR_PASSWORD }}
+
       - name: Login to Docker Hub
         uses: docker/login-action@v3
         with:
@@ -218,6 +225,8 @@ jobs:
             ghcr.io/atlanhq/atlan-mcp-server:${{ needs.prepare-release.outputs.version }}
             atlanhq/atlan-mcp-server:latest
             atlanhq/atlan-mcp-server:${{ needs.prepare-release.outputs.version }}
+            registry.atlan.com/public/atlan-mcp-server:latest
+            registry.atlan.com/public/atlan-mcp-server:${{ needs.prepare-release.outputs.version }}
           platforms: |
             linux/amd64
             linux/arm64
