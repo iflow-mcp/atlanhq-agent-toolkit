@@ -1,5 +1,5 @@
 [project]
-name = "atlan-mcp-server"
+name = "iflow-mcp_atlanhq-atlan-mcp-server"
 dynamic = ["version"]
 description = "Atlan Model Context Protocol server for interacting with Atlan services"
 readme = "README.md"
@@ -22,7 +22,7 @@ dependencies = [
 ]
 
 [project.scripts]
-atlan-mcp-server = "server:main"
+iflow-mcp_atlanhq-atlan-mcp-server = "server:main"
 
 [project.urls]
 "Homepage" = "https://github.com/atlanhq/agent-toolkit"
